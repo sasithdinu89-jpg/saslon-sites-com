@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bridal Website Designs | Select a Design</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            onyx: '#0A0A0A',
+            champagne: '#D4AF37',
+            ivory: '#FAFAFA'
+          },
+          fontFamily: {
+            heading: ['"Cormorant Garamond"', 'serif'],
+            body: ['Inter', 'sans-serif']
+          },
+          boxShadow: {
+            card: '0 0 0 1px rgba(212,175,55,0.0), 0 24px 48px -20px rgba(0,0,0,0.85)',
+            hover: '0 0 0 1px rgba(212,175,55,0.55), 0 28px 55px -20px rgba(212,175,55,0.22)'
+          },
+          keyframes: {
+            fadein: {
+              '0%': { opacity: '0', transform: 'translateY(20px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' }
+            }
+          },
+          animation: {
+            fadein: 'fadein 0.65s ease-out forwards'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html, body {
+      font-family: 'Inter', sans-serif;
+      background: #0A0A0A;
+      color: #FAFAFA;
+    }
+
+    /* Staggered entrance for each card */
+    .design-card { opacity: 0; }
+    .design-card:nth-child(1) { animation: fadein 0.65s 0.10s ease-out forwards; }
+    .design-card:nth-child(2) { animation: fadein 0.65s 0.25s ease-out forwards; }
+    .design-card:nth-child(3) { animation: fadein 0.65s 0.40s ease-out forwards; }
+    .design-card:nth-child(4) { animation: fadein 0.65s 0.55s ease-out forwards; }
+
+    @keyframes fadein {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .design-card {
+      transition: box-shadow 0.35s ease, transform 0.35s ease, border-color 0.35s ease;
+      cursor: pointer;
+    }
+
+    .design-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 0 1px rgba(212,175,55,0.55), 0 28px 55px -20px rgba(212,175,55,0.22);
+      border-color: rgba(212,175,55,0.60) !important;
+    }
+
+    /* Preview iframe is non-interactive — click passes through to the anchor */
+    .preview-frame {
+      pointer-events: none;
+      border: none;
+    }
+
+    .badge {
+      font-family: 'Inter', sans-serif;
+      letter-spacing: 0.18em;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen bg-onyx antialiased">
+
+  <!-- Ambient glow accents -->
+  <div class="pointer-events-none fixed -left-24 top-0 h-80 w-80 rounded-full bg-champagne/10 blur-3xl"></div>
+  <div class="pointer-events-none fixed -right-24 bottom-12 h-72 w-72 rounded-full bg-champagne/8 blur-3xl"></div>
+
+  <!-- Header -->
+  <header class="border-b border-champagne/25 bg-black/60 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+      <h1 class="font-heading text-xl tracking-wide text-ivory sm:text-2xl">Design Selector</h1>
+      <p class="badge text-[10px] font-medium uppercase text-champagne">Bridal Website Drafts</p>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
+
+    <!-- Page heading -->
+    <div class="mb-12 text-center">
+      <p class="badge text-[10px] font-medium uppercase text-champagne">Select a Design</p>
+      <h2 class="mt-3 font-heading text-4xl text-ivory sm:text-5xl">Choose Your Website Design</h2>
+      <p class="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-ivory/65">
+        Click any design below to open a full preview. Each version offers a distinct look, palette, and layout for your bridal salon.
+      </p>
+    </div>
+
+    <!-- Design Cards Grid -->
+    <div class="grid gap-6 sm:grid-cols-2">
+
+      <!-- Design 1 — Aura Bridal Artistry -->
+      <a href="./sample1/index.html" target="_blank" rel="noopener noreferrer"
+         class="design-card group relative block overflow-hidden rounded-3xl border border-ivory/12 bg-white/5 shadow-card">
+        <div class="relative h-56 overflow-hidden bg-black">
+          <!-- Live iframe preview (non-interactive) -->
+          <iframe
+            src="./sample1/index.html"
+            title="Design 1 — Aura Bridal Artistry preview"
+            class="preview-frame absolute inset-0 h-[150%] w-[150%] origin-top-left scale-[0.667]"
+            loading="lazy"
+          ></iframe>
+          <!-- Overlay label -->
+          <span class="absolute left-3 top-3 rounded-full border border-champagne/55 bg-onyx/75 px-3 py-1 badge text-[10px] font-semibold uppercase text-champagne">Design 1</span>
+        </div>
+
+        <div class="flex items-center justify-between p-5">
+          <div>
+            <h3 class="font-heading text-xl text-ivory">Aura Bridal Artistry</h3>
+            <p class="mt-1 text-xs text-ivory/60">Champagne Gold · Glassmorphism · Light Ivory Base</p>
+          </div>
+          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-champagne/40 text-champagne transition group-hover:bg-champagne group-hover:text-onyx">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- Design 2 — Luxe Bridal Sri Lanka -->
+      <a href="./sample2/index.html" target="_blank" rel="noopener noreferrer"
+         class="design-card group relative block overflow-hidden rounded-3xl border border-ivory/12 bg-white/5 shadow-card">
+        <div class="relative h-56 overflow-hidden bg-black">
+          <iframe
+            src="./sample2/index.html"
+            title="Design 2 — Luxe Bridal Sri Lanka preview"
+            class="preview-frame absolute inset-0 h-[150%] w-[150%] origin-top-left scale-[0.667]"
+            loading="lazy"
+          ></iframe>
+          <span class="absolute left-3 top-3 rounded-full border border-champagne/55 bg-onyx/75 px-3 py-1 badge text-[10px] font-semibold uppercase text-champagne">Design 2</span>
+        </div>
+
+        <div class="flex items-center justify-between p-5">
+          <div>
+            <h3 class="font-heading text-xl text-ivory">Luxe Bridal Sri Lanka</h3>
+            <p class="mt-1 text-xs text-ivory/60">Deep Emerald · Royal Maroon · Gold Accents</p>
+          </div>
+          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-champagne/40 text-champagne transition group-hover:bg-champagne group-hover:text-onyx">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- Design 3 — Aura Luxury Bridal -->
+      <a href="./sample3/index.html" target="_blank" rel="noopener noreferrer"
+         class="design-card group relative block overflow-hidden rounded-3xl border border-ivory/12 bg-white/5 shadow-card">
+        <div class="relative h-56 overflow-hidden bg-black">
+          <iframe
+            src="./sample3/index.html"
+            title="Design 3 — Aura Luxury Bridal preview"
+            class="preview-frame absolute inset-0 h-[150%] w-[150%] origin-top-left scale-[0.667]"
+            loading="lazy"
+          ></iframe>
+          <span class="absolute left-3 top-3 rounded-full border border-champagne/55 bg-onyx/75 px-3 py-1 badge text-[10px] font-semibold uppercase text-champagne">Design 3</span>
+        </div>
+
+        <div class="flex items-center justify-between p-5">
+          <div>
+            <h3 class="font-heading text-xl text-ivory">Aura Luxury Bridal</h3>
+            <p class="mt-1 text-xs text-ivory/60">Onyx Dark · GSAP Parallax · Bento Gallery</p>
+          </div>
+          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-champagne/40 text-champagne transition group-hover:bg-champagne group-hover:text-onyx">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- Design 4 — Your Wedding Dream -->
+      <a href="./sample4/index.html" target="_blank" rel="noopener noreferrer"
+         class="design-card group relative block overflow-hidden rounded-3xl border border-ivory/12 bg-white/5 shadow-card">
+        <div class="relative h-56 overflow-hidden bg-black">
+          <iframe
+            src="./sample4/index.html"
+            title="Design 4 — Your Wedding Dream preview"
+            class="preview-frame absolute inset-0 h-[150%] w-[150%] origin-top-left scale-[0.667]"
+            loading="lazy"
+          ></iframe>
+          <span class="absolute left-3 top-3 rounded-full border border-champagne/55 bg-onyx/75 px-3 py-1 badge text-[10px] font-semibold uppercase text-champagne">Design 4</span>
+        </div>
+
+        <div class="flex items-center justify-between p-5">
+          <div>
+            <h3 class="font-heading text-xl text-ivory">Your Wedding Dream</h3>
+            <p class="mt-1 text-xs text-ivory/60">Kalutara · Bridal & Beauty Studio</p>
+          </div>
+          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-champagne/40 text-champagne transition group-hover:bg-champagne group-hover:text-onyx">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </span>
+        </div>
+      </a>
+
+    </div>
+    <!-- End Design Cards -->
+
+  </main>
+
+  <footer class="mt-8 border-t border-champagne/20 py-6 text-center">
+    <p class="badge text-[10px] font-medium uppercase text-ivory/45">&copy; 2026 Bridal Website Design Selector</p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Aura Luxury Bridal | Premier Sri Lankan Bridal Artistry</title>
+	<meta name="description" content="Aura Luxury Bridal is a premier Sri Lankan bridal salon delivering exclusive Kandyan and modern bridal artistry, couture dressing, and HD makeup." />
+
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+	<script src="https://cdn.tailwindcss.com"></script>
+	<link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+	<script>
+		tailwind.config = {
+			theme: {
+				extend: {
+					colors: {
+						onyx: '#0A0A0A',
+						deepemerald: '#021F19',
+						champagne: '#D4AF37',
+						ivory: '#FAFAFA'
+					},
+					fontFamily: {
+						heading: ['"Cormorant Garamond"', 'serif'],
+						body: ['Inter', 'sans-serif']
+					},
+					boxShadow: {
+						glow: '0 0 0 1px rgba(212,175,55,0.34), 0 0 34px rgba(212,175,55,0.28)',
+						soft: '0 20px 50px -28px rgba(0, 0, 0, 0.75)'
+					},
+					backgroundImage: {
+						'hero-overlay': 'linear-gradient(110deg, rgba(2,31,25,0.82), rgba(10,10,10,0.42))',
+						'lux-gradient': 'radial-gradient(circle at 10% 10%, rgba(212,175,55,0.14), transparent 34%), radial-gradient(circle at 80% 0%, rgba(255,255,255,0.08), transparent 26%)'
+					},
+					keyframes: {
+						pulsegold: {
+							'0%, 100%': { boxShadow: '0 0 0 0 rgba(212,175,55,0.54)' },
+							'70%': { boxShadow: '0 0 0 14px rgba(212,175,55,0)' }
+						}
+					},
+					animation: {
+						pulsegold: 'pulsegold 2s infinite'
+					}
+				}
+			}
+		};
+	</script>
+
+	<style>
+		html {
+			scroll-behavior: smooth;
+		}
+
+		body {
+			font-family: 'Inter', sans-serif;
+			background: #0A0A0A;
+			color: #FAFAFA;
+		}
+
+		.glass {
+			background: rgba(255, 255, 255, 0.06);
+			backdrop-filter: blur(14px);
+			-webkit-backdrop-filter: blur(14px);
+		}
+
+		.service-image {
+			transition: transform 0.5s ease;
+		}
+
+		.service-card {
+			transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+		}
+
+		.service-card:hover .service-image {
+			transform: scale(1.08);
+		}
+
+		.gold-fill-btn {
+			position: relative;
+			overflow: hidden;
+			z-index: 1;
+		}
+
+		.gold-fill-btn::before {
+			content: '';
+			position: absolute;
+			inset: 0;
+			background: #D4AF37;
+			transform: scaleX(0);
+			transform-origin: left;
+			transition: transform 0.4s ease;
+			z-index: -1;
+		}
+
+		.gold-fill-btn:hover::before {
+			transform: scaleX(1);
+		}
+
+		.portfolio-item {
+			filter: grayscale(100%);
+			transition: filter 0.55s ease, transform 0.45s ease;
+		}
+
+		.portfolio-item:hover,
+		.portfolio-item.aos-animate {
+			filter: grayscale(0%);
+		}
+
+		.portfolio-item:hover {
+			transform: translateY(-4px);
+		}
+
+		.menu-lines span {
+			transition: transform 0.35s ease, opacity 0.25s ease;
+		}
+
+		.menu-open .line-1 {
+			transform: translateY(8px) rotate(45deg);
+		}
+
+		.menu-open .line-2 {
+			opacity: 0;
+		}
+
+		.menu-open .line-3 {
+			transform: translateY(-8px) rotate(-45deg);
+		}
+	</style>
+</head>
+
+<body class="bg-onyx text-ivory antialiased selection:bg-champagne selection:text-onyx">
+	<div class="pointer-events-none fixed -left-20 top-16 h-72 w-72 rounded-full bg-champagne/10 blur-3xl"></div>
+	<div class="pointer-events-none fixed -right-24 bottom-8 h-80 w-80 rounded-full bg-champagne/10 blur-3xl"></div>
+
+	<header id="siteHeader" class="glass fixed top-0 z-50 w-full border-b border-champagne/50">
+		<div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+			<a href="#home" class="font-heading text-2xl tracking-wide text-ivory sm:text-3xl">Aura Luxury Bridal</a>
+
+			<nav class="hidden items-center gap-8 text-xs font-medium uppercase tracking-[0.2em] text-ivory/90 md:flex">
+				<a href="#home" class="transition hover:text-champagne">Home</a>
+				<a href="#story" class="transition hover:text-champagne">Story</a>
+				<a href="#services" class="transition hover:text-champagne">Services</a>
+				<a href="#portfolio" class="transition hover:text-champagne">Portfolio</a>
+				<a href="#investment" class="transition hover:text-champagne">Investment</a>
+				<a href="#consultation" class="transition hover:text-champagne">Consultation</a>
+			</nav>
+
+			<button id="mobileToggle" class="menu-lines inline-flex flex-col gap-1.5 md:hidden" aria-expanded="false" aria-label="Toggle navigation">
+				<span class="line-1 block h-0.5 w-6 bg-champagne"></span>
+				<span class="line-2 block h-0.5 w-6 bg-champagne"></span>
+				<span class="line-3 block h-0.5 w-6 bg-champagne"></span>
+			</button>
+		</div>
+
+		<nav id="mobileMenu" class="hidden border-t border-champagne/30 bg-onyx/95 px-4 py-4 md:hidden">
+			<div class="grid gap-2 text-xs font-medium uppercase tracking-[0.18em] text-ivory/90">
+				<a href="#home" class="rounded-lg px-3 py-2 transition hover:bg-champagne/15">Home</a>
+				<a href="#story" class="rounded-lg px-3 py-2 transition hover:bg-champagne/15">Story</a>
+				<a href="#services" class="rounded-lg px-3 py-2 transition hover:bg-champagne/15">Services</a>
+				<a href="#portfolio" class="rounded-lg px-3 py-2 transition hover:bg-champagne/15">Portfolio</a>
+				<a href="#investment" class="rounded-lg px-3 py-2 transition hover:bg-champagne/15">Investment</a>
+				<a href="#consultation" class="rounded-lg px-3 py-2 transition hover:bg-champagne/15">Consultation</a>
+			</div>
+		</nav>
+	</header>
+
+	<main>
+		<section id="home" class="relative min-h-screen overflow-hidden">
+			<div id="heroParallax" class="absolute inset-0">
+				<!-- Replace with your own premium hero image, e.g. ./images/hero.jpg -->
+				<img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=2200&q=80" alt="Luxury bridal hero" class="h-full w-full object-cover" />
+			</div>
+			<div class="absolute inset-0 bg-hero-overlay"></div>
+
+			<div class="relative mx-auto flex min-h-screen max-w-7xl items-center px-4 pt-24 sm:px-6 lg:px-8">
+				<div class="max-w-3xl" data-aos="fade-up" data-aos-duration="1100">
+					<p class="text-xs font-medium uppercase tracking-[0.26em] text-champagne">Premier Sri Lankan Bridal Salon</p>
+					<h1 class="mt-4 font-heading text-5xl leading-[0.95] text-ivory sm:text-6xl lg:text-7xl">Elevating Your Artistry</h1>
+					<p class="mt-6 max-w-xl text-base leading-relaxed text-ivory/85 sm:text-lg">
+						Bespoke bridal dressing, heritage-rich Kandyan elegance, and cinematic beauty craft tailored for your most treasured day.
+					</p>
+					<div class="mt-10">
+						<a href="#consultation" class="gold-fill-btn inline-flex items-center rounded-full border border-champagne px-8 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-champagne transition hover:text-onyx">
+							Reserve A Private Consultation
+						</a>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section id="story" class="bg-lux-gradient py-24 sm:py-28">
+			<div class="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+				<div data-aos="fade-right" data-aos-delay="50">
+					<p class="text-xs font-medium uppercase tracking-[0.24em] text-champagne">The Aura Story</p>
+					<h2 class="mt-3 font-heading text-4xl text-ivory sm:text-5xl">Artisanal Beauty, Curated with Heritage</h2>
+				</div>
+				<div class="space-y-6 text-sm leading-relaxed text-ivory/80 sm:text-base">
+					<p data-aos="fade-up" data-aos-delay="120">
+						At Aura Luxury Bridal, each bride is styled as a singular masterpiece. Our process combines couture draping, ceremonial symbolism, and modern editorial finishing with deep Sri Lankan cultural reverence.
+					</p>
+					<p data-aos="fade-up" data-aos-delay="210">
+						Every look is designed through one-on-one consultation, ensuring your attire, jewelry, makeup, and hair harmonize into an unforgettable visual legacy.
+					</p>
+				</div>
+			</div>
+		</section>
+
+		<section id="services" class="py-24 sm:py-28">
+			<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+				<div class="mb-12 text-center" data-aos="fade-up">
+					<p class="text-xs font-medium uppercase tracking-[0.24em] text-champagne">Signature Services</p>
+					<h2 class="mt-3 font-heading text-4xl text-ivory sm:text-5xl">Crafted for Ceremonial Perfection</h2>
+				</div>
+
+				<div class="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+					<article class="service-card overflow-hidden rounded-3xl border border-ivory/10 bg-white/5" data-aos="fade-up" data-aos-delay="40">
+						<div class="h-52 overflow-hidden">
+							<!-- Replace with local file, e.g. ./images/service-kandyan.jpg -->
+							<img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=900&q=80" alt="Kandyan royal dressing" class="service-image h-full w-full object-cover" />
+						</div>
+						<div class="p-6">
+							<h3 class="font-heading text-2xl text-ivory">Kandyan Royal Dressing</h3>
+							<p class="mt-3 text-sm text-ivory/75">Authentic mul anduma and osari styling with ceremonial balance and regal refinement.</p>
+						</div>
+					</article>
+
+					<article class="service-card overflow-hidden rounded-3xl border border-ivory/10 bg-white/5" data-aos="fade-up" data-aos-delay="110">
+						<div class="h-52 overflow-hidden">
+							<!-- Replace with local file, e.g. ./images/service-makeup.jpg -->
+							<img src="https://images.unsplash.com/photo-1522336284036-91f0f7ec8f49?auto=format&fit=crop&w=900&q=80" alt="HD bridal makeup" class="service-image h-full w-full object-cover" />
+						</div>
+						<div class="p-6">
+							<h3 class="font-heading text-2xl text-ivory">HD Bridal Makeup</h3>
+							<p class="mt-3 text-sm text-ivory/75">Camera-ready complexion artistry with long-wear elegance for day-to-night ceremonies.</p>
+						</div>
+					</article>
+
+					<article class="service-card overflow-hidden rounded-3xl border border-ivory/10 bg-white/5" data-aos="fade-up" data-aos-delay="180">
+						<div class="h-52 overflow-hidden">
+							<!-- Replace with local file, e.g. ./images/service-hair.jpg -->
+							<img src="https://images.unsplash.com/photo-1523264766116-1e09b3145b84?auto=format&fit=crop&w=900&q=80" alt="Luxury bridal hair styling" class="service-image h-full w-full object-cover" />
+						</div>
+						<div class="p-6">
+							<h3 class="font-heading text-2xl text-ivory">Luxury Hair Architecture</h3>
+							<p class="mt-3 text-sm text-ivory/75">Structured hairstyling and veiling designed to complement jewelry and gown silhouette.</p>
+						</div>
+					</article>
+
+					<article class="service-card overflow-hidden rounded-3xl border border-ivory/10 bg-white/5" data-aos="fade-up" data-aos-delay="250">
+						<div class="h-52 overflow-hidden">
+							<!-- Replace with local file, e.g. ./images/service-styling.jpg -->
+							<img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=80" alt="Bridal couture styling" class="service-image h-full w-full object-cover" />
+						</div>
+						<div class="p-6">
+							<h3 class="font-heading text-2xl text-ivory">Couture Look Direction</h3>
+							<p class="mt-3 text-sm text-ivory/75">Full visual direction for reception, homecoming, and pre-shoot editorial transitions.</p>
+						</div>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<section id="portfolio" class="bg-deepemerald py-24 sm:py-28">
+			<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+				<div class="mb-12 text-center" data-aos="fade-up">
+					<p class="text-xs font-medium uppercase tracking-[0.24em] text-champagne">The Bridal Portfolio</p>
+					<h2 class="mt-3 font-heading text-4xl text-ivory sm:text-5xl">Editorial Moments in Motion</h2>
+				</div>
+
+				<div class="grid auto-rows-[160px] grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+					<!-- Replace portfolio placeholders with local files in ./images/portfolio/ -->
+					<figure class="overflow-hidden rounded-3xl sm:col-span-2 sm:row-span-2" data-aos="fade-up" data-aos-delay="20">
+						<img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=1400&q=80" alt="Bridal portfolio image 1" class="portfolio-item h-full w-full object-cover" />
+					</figure>
+					<figure class="overflow-hidden rounded-3xl" data-aos="fade-up" data-aos-delay="80">
+						<img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=900&q=80" alt="Bridal portfolio image 2" class="portfolio-item h-full w-full object-cover" />
+					</figure>
+					<figure class="overflow-hidden rounded-3xl" data-aos="fade-up" data-aos-delay="140">
+						<img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=900&q=80" alt="Bridal portfolio image 3" class="portfolio-item h-full w-full object-cover" />
+					</figure>
+					<figure class="overflow-hidden rounded-3xl sm:row-span-2" data-aos="fade-up" data-aos-delay="200">
+						<img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=900&q=80" alt="Bridal portfolio image 4" class="portfolio-item h-full w-full object-cover" />
+					</figure>
+					<figure class="overflow-hidden rounded-3xl sm:col-span-2" data-aos="fade-up" data-aos-delay="240">
+						<img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1400&q=80" alt="Bridal portfolio image 5" class="portfolio-item h-full w-full object-cover" />
+					</figure>
+					<figure class="overflow-hidden rounded-3xl" data-aos="fade-up" data-aos-delay="300">
+						<img src="https://images.unsplash.com/photo-1523268755815-fe7c372a0349?auto=format&fit=crop&w=900&q=80" alt="Bridal portfolio image 6" class="portfolio-item h-full w-full object-cover" />
+					</figure>
+				</div>
+			</div>
+		</section>
+
+		<section id="investment" class="py-24 sm:py-28">
+			<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+				<div class="mb-12 text-center" data-aos="fade-up">
+					<p class="text-xs font-medium uppercase tracking-[0.24em] text-champagne">The Investment</p>
+					<h2 class="mt-3 font-heading text-4xl text-ivory sm:text-5xl">Curated Luxury Packages</h2>
+				</div>
+
+				<div class="grid gap-6 lg:grid-cols-3">
+					<article class="rounded-3xl border border-ivory/15 bg-white/5 p-8" data-aos="fade-up" data-aos-delay="60">
+						<h3 class="font-heading text-3xl text-ivory">Essence</h3>
+						<p class="mt-4 text-4xl font-semibold text-champagne">250,000 LKR+</p>
+						<ul class="mt-6 space-y-3 text-sm text-ivory/80">
+							<li><i class="fa-solid fa-check mr-2 text-champagne"></i>Single Ceremony Bridal Styling</li>
+							<li><i class="fa-solid fa-check mr-2 text-champagne"></i>HD Makeup + Hair Artistry</li>
+							<li><i class="fa-solid fa-check mr-2 text-champagne"></i>Dressing Supervision</li>
+						</ul>
+						<a href="#consultation" class="mt-8 inline-flex rounded-full border border-ivory px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-ivory transition hover:border-champagne hover:bg-champagne hover:text-onyx">Choose Essence</a>
+					</article>
+
+					<article class="rounded-3xl border border-champagne bg-gradient-to-b from-champagne/40 to-champagne/10 p-8 shadow-glow" data-aos="fade-up" data-aos-delay="130">
+						<p class="inline-block rounded-full border border-onyx/25 bg-onyx/15 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-ivory">Signature Tier</p>
+						<h3 class="mt-4 font-heading text-3xl text-ivory">Heirloom</h3>
+						<p class="mt-4 text-4xl font-semibold text-ivory">420,000 LKR+</p>
+						<ul class="mt-6 space-y-3 text-sm text-ivory/90">
+							<li><i class="fa-solid fa-check mr-2 text-ivory"></i>Multi-Look Bridal Styling</li>
+							<li><i class="fa-solid fa-check mr-2 text-ivory"></i>Jewelry, Veil, and Draping Direction</li>
+							<li><i class="fa-solid fa-check mr-2 text-ivory"></i>Luxury Touch-Up Support</li>
+						</ul>
+						<a href="#consultation" class="mt-8 inline-flex rounded-full border border-ivory bg-ivory px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-onyx transition hover:bg-transparent hover:text-ivory">Choose Heirloom</a>
+					</article>
+
+					<article class="rounded-3xl border border-ivory/15 bg-white/5 p-8" data-aos="fade-up" data-aos-delay="200">
+						<h3 class="font-heading text-3xl text-ivory">Imperial</h3>
+						<p class="mt-4 text-4xl font-semibold text-champagne">620,000 LKR+</p>
+						<ul class="mt-6 space-y-3 text-sm text-ivory/80">
+							<li><i class="fa-solid fa-check mr-2 text-champagne"></i>Bridal + Bridesmaids Styling</li>
+							<li><i class="fa-solid fa-check mr-2 text-champagne"></i>Pre-Shoot Editorial Session</li>
+							<li><i class="fa-solid fa-check mr-2 text-champagne"></i>Full Day Beauty Concierge</li>
+						</ul>
+						<a href="#consultation" class="mt-8 inline-flex rounded-full border border-ivory px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-ivory transition hover:border-champagne hover:bg-champagne hover:text-onyx">Choose Imperial</a>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<section id="consultation" class="bg-deepemerald py-24 sm:py-28">
+			<div class="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+				<div data-aos="fade-right">
+					<p class="text-xs font-medium uppercase tracking-[0.24em] text-champagne">The Consultation</p>
+					<h2 class="mt-3 font-heading text-4xl text-ivory sm:text-5xl">Begin Your Signature Bridal Journey</h2>
+					<p class="mt-6 max-w-lg text-sm leading-relaxed text-ivory/80 sm:text-base">
+						Share your date, ceremony style, and beauty vision. Our team will craft a personalized luxury styling itinerary.
+					</p>
+				</div>
+
+				<form class="glass rounded-3xl border border-ivory/20 p-7 sm:p-8" data-aos="fade-left">
+					<div class="space-y-7">
+						<div>
+							<label for="name" class="text-xs font-medium uppercase tracking-[0.18em] text-ivory/70">Name</label>
+							<input id="name" type="text" placeholder="Your full name" class="mt-2 w-full border-b border-ivory/35 bg-transparent pb-2 text-sm text-ivory outline-none transition focus:border-champagne" />
+						</div>
+						<div>
+							<label for="weddingDate" class="text-xs font-medium uppercase tracking-[0.18em] text-ivory/70">Date of Wedding</label>
+							<input id="weddingDate" type="date" class="mt-2 w-full border-b border-ivory/35 bg-transparent pb-2 text-sm text-ivory outline-none transition focus:border-champagne" />
+						</div>
+						<div>
+							<label for="serviceType" class="text-xs font-medium uppercase tracking-[0.18em] text-ivory/70">Service Type</label>
+							<select id="serviceType" class="mt-2 w-full border-b border-ivory/35 bg-transparent pb-2 text-sm text-ivory outline-none transition focus:border-champagne">
+								<option class="text-onyx">Kandyan Royal Dressing</option>
+								<option class="text-onyx">HD Bridal Makeup</option>
+								<option class="text-onyx">Bridal + Bridesmaids Styling</option>
+								<option class="text-onyx">Full Couture Bridal Direction</option>
+							</select>
+						</div>
+					</div>
+
+					<button type="submit" class="gold-fill-btn mt-10 inline-flex rounded-full border border-champagne px-8 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-champagne transition hover:text-onyx">
+						Request Consultation
+					</button>
+				</form>
+			</div>
+		</section>
+	</main>
+
+	<footer class="border-t border-champagne/35 bg-onyx py-8">
+		<div class="mx-auto flex max-w-7xl flex-col items-center gap-4 px-4 text-center sm:px-6 lg:flex-row lg:justify-between lg:px-8">
+			<p class="text-xs uppercase tracking-[0.2em] text-ivory/70">Aura Luxury Bridal | Colombo 07, Sri Lanka</p>
+			<div class="flex items-center gap-4 text-sm text-ivory/80">
+				<a href="#" aria-label="Instagram" class="transition hover:text-champagne"><i class="fa-brands fa-instagram"></i></a>
+				<a href="#" aria-label="Facebook" class="transition hover:text-champagne"><i class="fa-brands fa-facebook-f"></i></a>
+				<a href="#" aria-label="TikTok" class="transition hover:text-champagne"><i class="fa-brands fa-tiktok"></i></a>
+			</div>
+		</div>
+	</footer>
+
+	<a href="https://wa.me/94771234567" target="_blank" rel="noopener noreferrer" class="fixed bottom-5 right-5 z-50 inline-flex items-center gap-2 rounded-full border border-champagne bg-onyx px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-champagne shadow-glow transition hover:bg-champagne hover:text-onyx animate-pulsegold" aria-label="WhatsApp Us">
+		<i class="fa-brands fa-whatsapp text-base"></i>
+		<span>WhatsApp Us</span>
+	</a>
+
+	<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+	<script>
+		const mobileToggle = document.getElementById('mobileToggle');
+		const mobileMenu = document.getElementById('mobileMenu');
+
+		mobileToggle.addEventListener('click', () => {
+			const isOpen = !mobileMenu.classList.contains('hidden');
+			mobileMenu.classList.toggle('hidden');
+			mobileToggle.classList.toggle('menu-open');
+			mobileToggle.setAttribute('aria-expanded', String(!isOpen));
+		});
+
+		mobileMenu.querySelectorAll('a').forEach((link) => {
+			link.addEventListener('click', () => {
+				mobileMenu.classList.add('hidden');
+				mobileToggle.classList.remove('menu-open');
+				mobileToggle.setAttribute('aria-expanded', 'false');
+			});
+		});
+
+		AOS.init({
+			duration: 900,
+			once: true,
+			offset: 70,
+			easing: 'ease-out-cubic'
+		});
+
+		gsap.registerPlugin(ScrollTrigger);
+		gsap.to('#heroParallax', {
+			yPercent: 18,
+			ease: 'none',
+			scrollTrigger: {
+				trigger: '#home',
+				start: 'top top',
+				end: 'bottom top',
+				scrub: true
+			}
+		});
+
+		gsap.to('#siteHeader', {
+			backgroundColor: 'rgba(2, 31, 25, 0.72)',
+			borderBottomColor: 'rgba(212, 175, 55, 0.75)',
+			scrollTrigger: {
+				trigger: 'body',
+				start: 'top -40',
+				end: '+=1',
+				scrub: true
+			}
+		});
+	</script>
+</body>
+</html>
